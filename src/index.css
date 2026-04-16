@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 30% 97%;
+    --foreground: 220 20% 20%;
+
+    --card: 40 25% 95%;
+    --card-foreground: 220 20% 20%;
+
+    --popover: 40 30% 97%;
+    --popover-foreground: 220 20% 20%;
+
+    --primary: 220 25% 35%;
+    --primary-foreground: 40 30% 97%;
+
+    --secondary: 40 20% 90%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 30 40% 85%;
+    --accent-foreground: 220 20% 20%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 88%;
+    --ring: 220 25% 35%;
+
+    --radius: 1rem;
+
+    /* Handbell note colors */
+    --bell-c: 0 70% 55%;
+    --bell-d: 25 85% 55%;
+    --bell-e: 50 80% 50%;
+    --bell-f: 140 50% 45%;
+    --bell-g: 200 60% 55%;
+    --bell-a: 270 45% 55%;
+    --bell-b: 340 55% 60%;
+
+    /* Custom tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(30 40% 85%), hsl(40 30% 92%), hsl(200 30% 90%));
+    --shadow-soft: 0 4px 20px -4px hsl(220 20% 20% / 0.08);
+    --shadow-bell: 0 6px 24px -6px hsl(220 20% 20% / 0.15);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 40 20% 92%;
+    --card: 220 18% 14%;
+    --card-foreground: 40 20% 92%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 40 30% 80%;
+    --primary-foreground: 220 20% 10%;
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 20% 90%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 40 10% 60%;
+    --accent: 30 25% 25%;
+    --accent-foreground: 40 20% 92%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 40 30% 80%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .bell-shadow {
+    box-shadow: var(--shadow-bell);
+  }
+  .soft-shadow {
+    box-shadow: var(--shadow-soft);
+  }
+  /* Peida scrollbar, et noodid ei läheks peitu */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Falling note animation */
+@keyframes note-fall {
+  0% { transform: translateY(-100%); opacity: 0.8; }
+  90% { opacity: 1; }
+  100% { transform: translateY(calc(100vh - 120px)); opacity: 0.6; }
+}
+
+@keyframes bell-ring {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-12deg); }
+  30% { transform: rotate(10deg); }
+  45% { transform: rotate(-8deg); }
+  60% { transform: rotate(5deg); }
+  75% { transform: rotate(-3deg); }
+  90% { transform: rotate(1deg); }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-bell-ring {
+  animation: bell-ring 0.6s ease-in-out;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 3s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
